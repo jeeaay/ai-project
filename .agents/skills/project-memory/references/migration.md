@@ -1,0 +1,9 @@
+## Migrating an overgrown entry point
+
+An entry point that has grown dated sections (`## 12. <date> …`) and an operations log is a diary, not memory. Rebuild it instead of appending.
+
+1. Route each fact before deleting its source section: connection, credential, command and standing-rule content stays in the entry point; mechanism, platform constraints and pitfalls go to ARCHITECTURE; decisions with rationale go to DECISIONS; current state, pending checks and carried-over items go to STATUS.
+2. Extract what exists nowhere else before removing a dated section — fixed resource, budget, asset or external-channel IDs, product boundary rules, long-lived configuration values. A completed narrative often still holds a durable identifier or constraint; losing that is worse than keeping the narrative.
+3. Delete completed narratives instead of archiving them. No STATUS history, no "previous task" sections, no per-date log: the lasting rule survives in ARCHITECTURE or DECISIONS and the rest is noise.
+4. Standing preference unless the user says otherwise: the entry point carries core operating knowledge and rules only; what was done recently, and what it returned, lives in STATUS.
+5. Verify: no dangling cross-references ("see section N"), every cited script or file path exists (when the map lists dozens of scripts, test them all in one bulk existence check rather than eyeballing the table), no case-colliding duplicate entry point, and the trimmed entry point still reads correctly using only the `docs/` files it cites. On a case-insensitive filesystem `AGENTS.md` and `agents.md` are one file: compare the inode before "creating" the other, and to correct the stored case rename through a temporary name first (a direct rename is a silent no-op there), then confirm the exact case with `ls` or `git ls-files` — a repository records the stored case, not the name you typed.

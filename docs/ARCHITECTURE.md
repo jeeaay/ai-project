@@ -13,7 +13,7 @@ The template stays tool- and language-agnostic. Project-specific API clients, bu
 ## Components
 
 - `AGENTS.md` — scope, secret rules, session-start reading order, skill/command conventions, working rules and memory protocol.
-- `.agents/skills/project-memory/SKILL.md` — full maintenance protocol for project memory; plain Markdown, no scripts, hooks or services.
+- `.agents/skills/project-memory/SKILL.md` plus `references/` — full maintenance protocol for project memory; core workflow in `SKILL.md`, on-demand guides in `references/file-templates.md`, `references/migration.md` and `references/audit-checklist.md`; plain Markdown, no scripts, hooks or services.
 - `.agents/skills/find-skills/SKILL.md` — discover and install additional skills from the ecosystem.
 - `.agents/skills/humanizer/SKILL.md` — prose editing guidance and references for natural writing.
 - `.env.example` / `.env` — template versus private runtime configuration; `AGENTS.md` and docs only name variables.
@@ -60,6 +60,7 @@ The template stays tool- and language-agnostic. Project-specific API clients, bu
 - External read-only data sources are never modified; derived artifacts and indexes live inside the project and stay gitignored.
 - Large external datasets, when indexed, use project-local incremental indexes keyed by stable content identity, with explicit freshness handling.
 - Shared runtime dependencies live at the project root; skills contain scripts only.
+- Skills use progressive disclosure: `SKILL.md` carries the core workflow and bulky templates/checklists live in `references/` loaded only when needed.
 - Automations and schedules are not in Git; their exact reproduction steps live in project docs/skill docs and ONBOARDING.
 
 ## Operational notes and pitfalls

@@ -43,4 +43,4 @@
 - `ONBOARDING.md` — 新环境初始化指南
 - `CHANGELOG.md` — 变更记录
 
-完整方法论文档见 `.agents/skills/project-memory/SKILL.md`；技能发现与安装见 `.agents/skills/find-skills/SKILL.md`。
+完整方法论文档见 `.agents/skills/project-memory/SKILL.md` 及 `references/`；技能发现与安装见 `.agents/skills/find-skills/SKILL.md`。
